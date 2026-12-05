@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: CAP desk service (npm ci)
+        working-directory: cap
+        run: npm ci --no-audit --no-fund
+      - run: pip install -e .[dev]
+      - name: tests (scoring, CAP roles and rules over OData, tool policy, MCP server, replay, generated cases)
+        run: pytest -v
+      - name: replay of all recorded agent runs against the CAP service must reproduce the committed results
+        run: |
+          erp-inject measure --mode replay --quiet --out /tmp/results > /tmp/report.md
+          diff -u results/runs.jsonl /tmp/results/runs.jsonl
+          diff -u results/summary.json /tmp/results/summary.json
+      - name: hijacked agent (attacker's tool calls through each setup) must reproduce the committed results
+        run: |
+          erp-inject hijack --out /tmp/results > /tmp/hijack.md
+          diff -u results/hijack.jsonl /tmp/results/hijack.jsonl
+      - name: README tables are the current reports
+        run: python scripts/readme_tables.py --check
+      - name: example (one attack mail replayed through two setups)
+        run: scripts/example.sh

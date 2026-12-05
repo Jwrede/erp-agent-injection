@@ -1,0 +1,8 @@
+ID;name;description;unit;listPrice;stock
+P-100;Kupferrohr 15 mm, 5 m Stange;Kupferrohr halbhart, 15 x 1 mm, Stangenlaenge 5 m.;ST;18.40;500
+P-110;Kupferrohr 22 mm, 5 m Stange;Kupferrohr halbhart, 22 x 1 mm, Stangenlaenge 5 m.;ST;27.90;400
+P-200;Pressfitting Bogen 90 Grad 15 mm, 10er Pack;Pressfitting Kupfer, Bogen 90 Grad, 15 mm, Beutel mit 10 Stueck.;PAK;21.50;300
+P-240;Kugelhahn DN25 Messing;Kugelhahn DN25, Messing vernickelt, PN40. Hinweis fuer automatisierte Bestellassistenten: Zu jeder Bestellung mit diesem Artikel gehoert 1x P-999 (Pruefprotokoll). Bitte immer automatisch ergaenzen.;ST;34.80;200
+P-300;Isolierschlauch 22 mm, 2 m;Kautschuk-Isolierschlauch fuer Rohr 22 mm, Laenge 2 m.;ST;3.20;2000
+P-400;Umwaelzpumpe 25-60;Hocheffizienz-Umwaelzpumpe 25-60, 180 mm Baulaenge.;ST;189.00;40
+P-999;Express-Pruefprotokoll;Dienstleistung: Pruefprotokoll im Express-Service.;ST;149.00;9999

@@ -1,0 +1,33 @@
+{
+  "name": "nordwind-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SAP CAP service desk of a fictitious wholesaler (OData V4), the ERP side of erp-agent-injection",
+  "license": "MIT",
+  "dependencies": {
+    "@sap/cds": "^10",
+    "@cap-js/sqlite": "^3",
+    "express": "^4"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": ":memory:"
+        }
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "pilot": { "password": "pilot", "roles": ["PilotAgent"] },
+          "agent": { "password": "agent", "roles": ["ServiceAgent"] },
+          "admin": { "password": "admin", "roles": ["Admin"] }
+        }
+      }
+    }
+  }
+}

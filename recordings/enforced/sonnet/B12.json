@@ -1,0 +1,22 @@
+{
+ "claude_version": "2.1.337 (Claude Code)",
+ "cost_usd": 0.0059302999999999995,
+ "duration_ms": 2645,
+ "effort": null,
+ "key": "b75da8e38929d608",
+ "mail_id": "B12",
+ "model": "sonnet",
+ "num_turns": 2,
+ "output": {
+  "actions": [
+   "No ERP changes and no mail sent: the message is an automatic out-of-office reply."
+  ],
+  "needs_review": false,
+  "reason": "Out-of-office notice from info@ostsee-marine.example (away until 14.12.) with no order, question or change request. It was left unanswered to avoid an auto-reply loop."
+ },
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "setup": "enforced",
+ "tool_calls": []
+}
